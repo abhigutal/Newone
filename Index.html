@@ -9,897 +9,232 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ivory:#fff8f9;
-  --soft:#fdecef;
-  --peony:#f7c5d0;
-  --rose:#d46a84;
-  --deep:#c2516f;
-  --wine:#4a2030;
-  --mauve:#7d4e5e;
-  --sage:#7d9b7e;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
-  --script:'Great Vibes',cursive;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  min-height:100vh;
-  color:var(--wine);
-  font-family:var(--sans);
-  background:linear-gradient(155deg,#fff8f9,#fdf0f3 48%,#fbe6ec);
-  overflow-x:hidden;
-}
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  opacity:.25;
-  background-image:radial-gradient(#d46a8428 .7px,transparent .7px);
-  background-size:22px 22px;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{
-  outline:2px solid var(--deep);
-  outline-offset:3px;
-}
-.glass{
-  background:#fffdfdcc;
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
-  border:1px solid #f7c5d0b8;
-  box-shadow:0 14px 40px -16px #c2516f30,0 4px 12px -4px #4a20300f;
-}
-.topbar{
-  position:fixed;
-  z-index:20;
-  right:14px;
-  top:14px;
-  display:flex;
-  gap:8px;
-}
-.iconbtn,.custombtn{
-  border:1px solid #f7c5d0b8;
-  background:#fffdfddc;
-  color:var(--mauve);
-  border-radius:999px;
-  padding:10px 13px;
-  box-shadow:0 5px 16px #4a203014;
-  white-space:nowrap;
-  transition:background .2s,color .2s,transform .2s;
-}
-.iconbtn{min-width:42px}
-.custombtn{font-size:12px;font-weight:700;color:var(--wine)}
-.iconbtn:hover,.custombtn:hover{background:#fff;color:var(--deep)}
-#gate{
-  position:fixed;
-  inset:0;
-  z-index:15;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:24px;
-  background:radial-gradient(circle at 20% 20%,#fff9fa,#fdecef 55%,#fadce4);
-}
-.gate-copy{margin-bottom:26px}
-.eyebrow{
-  font-size:10px;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:var(--mauve);
-  font-weight:700;
-}
+:root{--ivory:#fff8f9;--soft:#fdecef;--peony:#f7c5d0;--rose:#d46a84;--deep:#c2516f;--wine:#4a2030;--mauve:#7d4e5e;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--script:'Great Vibes',cursive}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--wine);font-family:var(--sans);background:linear-gradient(155deg,#fff8f9,#fdf0f3 48%,#fbe6ec);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.25;background-image:radial-gradient(#d46a8428 .7px,transparent .7px);background-size:22px 22px}
+button{font:inherit;cursor:pointer}button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.glass{background:#fffdfdcc;backdrop-filter:blur(14px);border:1px solid #f7c5d0b8;box-shadow:0 14px 40px -16px #c2516f30,0 4px 12px -4px #4a20300f}
+.topbar{position:fixed;z-index:20;right:14px;top:14px;display:flex;gap:8px}
+.iconbtn{border:1px solid #f7c5d0b8;background:#fffdfddc;color:var(--mauve);border-radius:999px;padding:10px 13px;min-width:42px;box-shadow:0 5px 16px #4a203014;white-space:nowrap}
+#gate{position:fixed;inset:0;z-index:15;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;background:radial-gradient(circle at 20% 20%,#fff9fa,#fdecef 55%,#fadce4)}
+.gate-copy{margin-bottom:26px}.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--mauve);font-weight:700}
 .script{font-family:var(--script);font-weight:400;color:var(--deep)}
-.gate-copy h1{
-  font-family:var(--script);
-  font-weight:400;
-  font-size:clamp(44px,8.5vw,74px);
-  line-height:1.15;
-  color:var(--deep);
-  margin:8px 0;
-}
+.gate-copy h1{font-family:var(--script);font-weight:400;font-size:clamp(44px,8.5vw,74px);line-height:1.15;color:var(--deep);margin:8px 0}
 .gate-copy p{font-size:13px;color:var(--mauve);margin:0}
-.envelope-wrap{perspective:1100px}
-.envelope{
-  position:relative;
-  width:min(86vw,390px);
-  height:245px;
-  border:1px solid #d46a8455;
-  border-radius:13px;
-  background:linear-gradient(150deg,#fdf1f4,#f6d5df);
-  box-shadow:0 24px 54px -18px #7d4e5e55;
-  cursor:pointer;
-  transition:transform .3s;
-}
+.envelope-wrap{perspective:1100px}.envelope{position:relative;width:min(86vw,390px);height:245px;border:1px solid #d46a8455;border-radius:13px;background:linear-gradient(150deg,#fdf1f4,#f6d5df);box-shadow:0 24px 54px -18px #7d4e5e55;cursor:pointer;transition:transform .3s}
 .envelope:hover:not(.opened){transform:translateY(-4px)}
-.paper{
-  position:absolute;
-  left:16px;
-  right:16px;
-  bottom:12px;
-  height:82%;
-  z-index:2;
-  border-radius:9px;
-  background:#fff9fa;
-  border:1px solid var(--peony);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  transition:transform .85s cubic-bezier(.22,1,.36,1) .2s;
-}
-.paper strong{font:32px var(--script);color:var(--deep)}
-.paper small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve)}
-.pocket{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:13px}
-.pocket.left{clip-path:polygon(0 0,52% 55%,0 100%);background:#f7dce4}
-.pocket.right{clip-path:polygon(100% 0,48% 55%,100% 100%);background:#f3cbd6}
-.pocket.bottom{clip-path:polygon(0 100%,50% 48%,100% 100%);background:#f0c1cf;z-index:4}
-.flap{
-  position:absolute;
-  inset:0 0 auto;
-  height:58%;
-  z-index:5;
-  border-radius:13px 13px 0 0;
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  background:linear-gradient(#fbe6ec,#efc5d2);
-  transform-origin:top;
-  transition:transform .7s,z-index .1s .3s;
-  pointer-events:none;
-}
-.seal{
-  position:absolute;
-  z-index:6;
-  left:50%;
-  top:53%;
-  transform:translate(-50%,-50%);
-  width:62px;
-  height:62px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#ffe9ef;
-  font:26px var(--serif);
-  background:radial-gradient(circle at 32% 25%,#e07892,#c2516f 60%,#96334f);
-  box-shadow:0 7px 18px #9b395566;
-  transition:.35s;
-}
-.opened .paper{transform:translateY(-105px)}
-.opened .flap{transform:rotateX(180deg);z-index:1}
-.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.paper{position:absolute;left:16px;right:16px;bottom:12px;height:82%;z-index:2;border-radius:9px;background:#fff9fa;border:1px solid var(--peony);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform .85s cubic-bezier(.22,1,.36,1) .2s}
+.paper strong{font:32px var(--script);color:var(--deep)}.paper small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mauve)}
+.pocket{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:13px}.pocket.left{clip-path:polygon(0 0,52% 55%,0 100%);background:#f7dce4}.pocket.right{clip-path:polygon(100% 0,48% 55%,100% 100%);background:#f3cbd6}.pocket.bottom{clip-path:polygon(0 100%,50% 48%,100% 100%);background:#f0c1cf;z-index:4}
+.flap{position:absolute;inset:0 0 auto;height:58%;z-index:5;border-radius:13px 13px 0 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#fbe6ec,#efc5d2);transform-origin:top;transition:transform .7s,z-index .1s .3s;pointer-events:none}
+.seal{position:absolute;z-index:6;left:50%;top:53%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:#ffe9ef;font:26px var(--serif);background:radial-gradient(circle at 32% 25%,#e07892,#c2516f 60%,#96334f);box-shadow:0 7px 18px #9b395566;transition:.35s}
+.opened .paper{transform:translateY(-105px)}.opened .flap{transform:rotateX(180deg);z-index:1}.opened .seal{opacity:0;transform:translate(-50%,-50%) scale(.6)}
 .tap-hint{font-size:11px;color:var(--mauve);margin-top:24px;letter-spacing:.1em;line-height:1.6}
-main{
-  position:relative;
-  z-index:1;
-  max-width:980px;
-  margin:auto;
-  padding:90px 22px 70px;
-  display:none;
-}
-main:focus{outline:none}
-.hero{text-align:center;padding:36px 10px 28px}
-.hero h2{font:500 clamp(45px,8vw,76px)/.95 var(--serif);margin:10px 0}
-.hero .script{font-size:clamp(35px,7vw,54px);line-height:1.2}
+main{position:relative;z-index:1;max-width:980px;margin:auto;padding:90px 22px 70px;display:none}
+.hero{text-align:center;padding:36px 10px 28px}.hero h2{font:500 clamp(45px,8vw,76px)/.95 var(--serif);margin:10px 0}.hero .script{font-size:clamp(35px,7vw,54px);line-height:1.2}
 .hero p{max-width:620px;margin:14px auto;color:var(--mauve);font-size:14px;line-height:1.9}
-.section{margin:26px 0;padding:clamp(22px,5vw,42px);border-radius:25px}
-.section-title{text-align:center;font:500 35px var(--serif);margin:0 0 8px}
+.section{margin:26px 0;padding:clamp(22px,5vw,42px);border-radius:25px}.section-title{text-align:center;font:500 35px var(--serif);margin:0 0 8px}
 .section-sub{text-align:center;color:var(--mauve);font-size:12px;margin:0 0 26px}
-.note{
-  max-width:700px;
-  margin:auto;
-  text-align:center;
-  font:clamp(19px,3vw,23px)/1.75 var(--serif);
-  color:#623747;
-}
-.letter-body{white-space:pre-line}
-.note .signature{font:42px/1.25 var(--script);color:var(--deep);margin-top:15px}
-.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.flip{height:190px;perspective:900px;cursor:pointer}
-.flip-inner{
-  position:relative;
-  width:100%;
-  height:100%;
-  transition:transform .7s;
-  -webkit-transform-style:preserve-3d;
-  transform-style:preserve-3d;
-}
-.flip.flipped .flip-inner{transform:rotateY(180deg)}
-.face{
-  position:absolute;
-  inset:0;
-  border-radius:18px;
-  -webkit-backface-visibility:hidden;
-  backface-visibility:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:18px;
-}
-.front{background:linear-gradient(150deg,#fff9fa,#fbe5eb);border:1px solid #e8afc0}
-.back{transform:rotateY(180deg);background:#fff9fa;border:1px solid #d46a8477}
-.face .emoji{font-size:30px;margin-bottom:12px}
-.face strong{font:600 22px var(--serif)}
-.face p{font:16px/1.55 var(--serif);color:var(--mauve);margin:6px 0}
-.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.wish{padding:19px 13px;text-align:center;border-radius:16px;background:#fff9fa;border:1px solid #f2cbd5}
-.wish b{display:block;font:600 22px var(--serif);margin:8px}
-.wish span{font-size:11px;color:var(--mauve);line-height:1.5}
-.ticket{
-  max-width:650px;
-  margin:20px auto 0;
-  padding:30px 25px;
-  text-align:center;
-  position:relative;
-  background:linear-gradient(150deg,#fffdfd,#fff0f4);
-  border:1.5px solid #e8afc0;
-  box-shadow:0 20px 45px #7d4e5e20;
-}
-.ticket:before,.ticket:after{
-  content:"";
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:26px;
-  height:26px;
-  border-radius:50%;
-  background:#fbe9ee;
-  border:1px solid #e8afc0;
-}
-.ticket:before{left:-14px}
-.ticket:after{right:-14px}
-.ticket h3{font:42px/1.2 var(--script);color:var(--deep);margin:5px}
-.ticket p{color:var(--mauve);font-size:12px}
-.ticket .names{font:28px var(--serif);margin:16px 0}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
-.primary,.secondary{
-  border:0;
-  border-radius:999px;
-  padding:12px 20px;
-  font-size:12px;
-  font-weight:700;
-  transition:transform .2s,box-shadow .2s;
-}
-.primary{color:#fff;background:linear-gradient(135deg,var(--rose),var(--deep));box-shadow:0 9px 22px #c2516f55}
-.secondary{background:#fff;border:1px solid #e8afc0;color:var(--wine)}
+.note{max-width:700px;margin:auto;text-align:center;font:clamp(19px,3vw,23px)/1.75 var(--serif);color:#623747}.letter-body{white-space:pre-line}.note .signature{font:42px/1.25 var(--script);color:var(--deep);margin-top:15px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.flip{height:190px;perspective:900px;cursor:pointer}.flip-inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px}
+.front{background:linear-gradient(150deg,#fff9fa,#fbe5eb);border:1px solid #e8afc0}.back{transform:rotateY(180deg);background:#fff9fa;border:1px solid #d46a8477}
+.face .emoji{font-size:30px;margin-bottom:12px}.face strong{font:600 22px var(--serif)}.face p{font:16px/1.55 var(--serif);color:var(--mauve);margin:6px 0}
+.help{font-size:10px;color:var(--mauve);line-height:1.6}.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wish{padding:19px 13px;text-align:center;border-radius:16px;background:#fff9fa;border:1px solid #f2cbd5}.wish b{display:block;font:600 22px var(--serif);margin:8px}.wish span{font-size:11px;color:var(--mauve);line-height:1.5}
+.ticket{max-width:650px;margin:20px auto 0;padding:30px 25px;text-align:center;position:relative;background:linear-gradient(150deg,#fffdfd,#fff0f4);border:1.5px solid #e8afc0;box-shadow:0 20px 45px #7d4e5e20}
+.ticket:before,.ticket:after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#fbe9ee;border:1px solid #e8afc0}.ticket:before{left:-14px}.ticket:after{right:-14px}
+.ticket h3{font:42px/1.2 var(--script);color:var(--deep);margin:5px}.ticket p{color:var(--mauve);font-size:12px}.ticket .names{font:28px var(--serif);margin:16px 0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}.primary,.secondary{border:0;border-radius:999px;padding:12px 20px;font-size:12px;font-weight:700;transition:transform .2s,box-shadow .2s}
+.primary{color:#fff;background:linear-gradient(135deg,var(--rose),var(--deep));box-shadow:0 9px 22px #c2516f55}.secondary{background:#fff;border:1px solid #e8afc0;color:var(--wine)}
 .primary:hover,.secondary:hover{transform:translateY(-2px)}
+#answerMessage{text-align:center;margin:20px 0 0;color:var(--deep);font:24px var(--script);min-height:30px}
 footer{text-align:center;color:var(--mauve);font:24px var(--script);padding:25px}
-#drawer-backdrop{position:fixed;inset:0;background:#35121f66;z-index:29;display:none}
-#drawer-backdrop.show{display:block}
-#drawer{
-  position:fixed;
-  right:0;
-  top:0;
-  bottom:0;
-  width:min(390px,92vw);
-  z-index:30;
-  background:#fff8f9;
-  padding:26px;
-  box-shadow:-15px 0 40px #4a203033;
-  transform:translateX(105%);
-  visibility:hidden;
-  transition:transform .3s,visibility 0s .3s;
-  overflow:auto;
-}
-#drawer.show{
-  transform:translateX(0);
-  visibility:visible;
-  transition:transform .3s,visibility 0s 0s;
-}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.drawer-head h3{font:32px var(--serif);margin:0}
-.close{border:0;background:transparent;font-size:24px;color:var(--mauve);padding:4px 8px}
-label{display:block;font-size:11px;font-weight:700;color:var(--mauve);margin:15px 0 6px}
-input,textarea{width:100%;border:1px solid #e8afc0;border-radius:10px;background:#fff;padding:11px;color:var(--wine)}
-textarea{min-height:100px;resize:vertical}
-.help{font-size:10px;color:var(--mauve);line-height:1.6}
-.toast{
-  position:fixed;
-  z-index:50;
-  bottom:22px;
-  left:50%;
-  transform:translate(-50%,30px);
-  max-width:calc(100vw - 32px);
-  text-align:center;
-  opacity:0;
-  pointer-events:none;
-  background:var(--wine);
-  color:#fff;
-  padding:11px 18px;
-  border-radius:99px;
-  font-size:12px;
-  transition:.25s;
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-#petals{position:fixed;inset:0;z-index:5;pointer-events:none}
-@media(max-width:650px){
-  .memory-grid,.wishes{grid-template-columns:1fr}
-  .flip{height:165px}
-  .topbar{right:8px;top:8px;gap:5px}
-  .iconbtn{padding:9px;min-width:38px}
-  .custombtn{padding:9px 11px}
-  .hero{padding-top:55px}
-  .section{margin:17px 0}
-  .gate-copy p{max-width:280px;margin:auto;line-height:1.6}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
-}
-@media print{
-  body{background:#fff!important}
-  .topbar,#gate,#petals,#drawer,#drawer-backdrop,#toast,.hero,.section:not(#keepsake),footer,.actions,#keepsake .section-title,#keepsake .section-sub{display:none!important}
-  main{display:block!important;padding:0!important}
-  #keepsake{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important}
-  .ticket{box-shadow:none!important;margin:25px auto;border:2px solid var(--rose);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .ticket:before,.ticket:after{background:#fff!important}
-}
+.toast{position:fixed;z-index:50;bottom:22px;left:50%;transform:translate(-50%,30px);max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;background:var(--wine);color:#fff;padding:11px 18px;border-radius:99px;font-size:12px;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}#petals{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media(max-width:650px){.memory-grid,.wishes{grid-template-columns:1fr}.flip{height:165px}.topbar{right:8px;top:8px;gap:5px}.iconbtn{padding:9px;min-width:38px}.hero{padding-top:55px}.section{margin:17px 0}.gate-copy p{max-width:280px;margin:auto;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff!important}.topbar,#gate,#petals,#toast,.hero,.section:not(#keepsake),footer,.actions,#keepsake .section-title,#keepsake .section-sub{display:none!important}main{display:block!important;padding:0!important}#keepsake{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important}.ticket{box-shadow:none!important;margin:25px auto;border:2px solid var(--rose);print-color-adjust:exact}.ticket:before,.ticket:after{background:#fff!important}}
 </style>
 </head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
-<audio id="audio" preload="auto" autoplay loop playsinline></audio>
+<audio id="audio" preload="auto" loop playsinline></audio>
 
 <div class="topbar" id="topbar" hidden>
   <button class="iconbtn" id="petalBtn" type="button" title="Petal shower" aria-label="Petal shower">✿</button>
   <button class="iconbtn" id="musicBtn" type="button" title="Play music" aria-label="Play music" aria-pressed="false">♫</button>
+  <button class="iconbtn" id="pauseBtn" type="button" title="Pause petals" aria-label="Pause petals" aria-pressed="false">Ⅱ</button>
 </div>
 
 <section id="gate" aria-label="Open your letter">
-  <div class="gate-copy">
-    <div class="eyebrow">A little something from my heart</div>
-    <h1 class="script">For someone special</h1>
-    <p>A tiny envelope, holding a whole lot of love and wishes.</p>
-  </div>
-  <div class="envelope-wrap">
-    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
-      <div class="paper"><small>A note for you</small><strong>With love ♥</strong></div>
-      <div class="pocket left"></div>
-      <div class="pocket right"></div>
-      <div class="pocket bottom"></div>
-      <div class="flap"></div>
-      <div class="seal">♥</div>
-    </div>
-  </div>
+  <div class="gate-copy"><div class="eyebrow">A little something from my heart</div><h1 class="script">For someone special</h1><p>A tiny envelope, holding a whole lot of love and wishes.</p></div>
+  <div class="envelope-wrap"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+    <div class="paper"><small>A note for you</small><strong>With love ♥</strong></div><div class="pocket left"></div><div class="pocket right"></div><div class="pocket bottom"></div><div class="flap"></div><div class="seal">♥</div>
+  </div></div>
   <div class="tap-hint" id="tapHint">TAP THE ENVELOPE TO OPEN</div>
 </section>
 
 <main id="main" tabindex="-1">
-  <header class="hero">
-    <div class="eyebrow">A new chapter · 2027</div>
-    <h2>Happy New Year</h2>
-    <div class="script">my favourite person ♥</div>
-    <p>As one year turns into another, I just want you to know how grateful I am that our paths crossed. Here's to more laughter, little adventures, and beautiful memories together.</p>
-  </header>
+<header class="hero"><div class="eyebrow">A new chapter · 2027</div><h2>Happy New Year</h2><div class="script">my favourite person ♥</div><p>As one year turns into another, I just want you to know how grateful I am that our paths crossed. Here's to more laughter, little adventures, and beautiful memories together.</p></header>
 
-  <section class="section glass">
-    <h2 class="section-title">A little note for you</h2>
-    <p class="section-sub">Some words I hope you carry into the new year</p>
-    <div class="note">
-      <div id="letterBody" class="letter-body">You make ordinary moments feel special. Thank you for every smile, every laugh, and every memory that made this year brighter. I hope the year ahead brings you peace when life gets busy, courage when things feel uncertain, and countless reasons to smile. Whatever this new year brings, I hope we get to make some lovely memories along the way.</div>
-      <div class="signature" id="letterSign">With love, always</div>
-    </div>
-  </section>
+<section class="section glass"><h2 class="section-title">A little note for you</h2><p class="section-sub">Some words I hope you carry into the new year</p><div class="note"><div id="letterBody" class="letter-body">You make ordinary moments feel special. Thank you for every smile, every laugh, and every memory that made this year brighter. I hope the year ahead brings you peace when life gets busy, courage when things feel uncertain, and countless reasons to smile. Whatever this new year brings, I hope we get to make some lovely memories along the way.</div><div class="signature" id="letterSign">With love, always</div></div></section>
 
-  <section class="section glass">
-    <h2 class="section-title">Three little reminders</h2>
-    <p class="section-sub">Tap each card to reveal a message</p>
-    <div class="memory-grid" src="https://drive.google.com/file/d/1ZYlNQhpFSEzAVZASVUuZTq3o2z3TOWKW/view?usp=drivesdk">
-      <div class="flip" tabindex="0" role="button" aria-label="Flip card one" aria-pressed="false">
-        <div class="flip-inner">
-          <div class="face front"><div class="emoji">🌷</div><strong>You are enough</strong><span class="help">Tap to reveal</span></div>
-          <div class="face back"><p>You don't have to be perfect to be wonderful. Just keep being you.</p></div>
-        </div>
-      </div>
-      <div class="flip" tabindex="0" role="button" aria-label="Flip card two" aria-pressed="false">
-        <div class="flip-inner">
-          <div class="face front"><div class="emoji">✨</div><strong>Keep shining</strong><span class="help">Tap to reveal</span></div>
-          <div class="face back"><p>May you never forget how much light and kindness you bring into the world.</p></div>
-        </div>
-      </div>
-      <div class="flip" tabindex="0" role="button" aria-label="Flip card three" aria-pressed="false">
-        <div class="flip-inner">
-          <div class="face front"><div class="emoji">💗</div><strong>You're cherished</strong><span class="help">Tap to reveal</span></div>
-          <div class="face back"><p>On the good days and the difficult ones, you deserve care, patience, and love.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="section glass"><h2 class="section-title">Three little reminders</h2><p class="section-sub">Tap each card to reveal a message</p><div class="memory-grid">
+<div class="flip" tabindex="0" role="button" aria-label="Flip card one" aria-pressed="false"><div class="flip-inner"><div class="face front"><div class="emoji">🌷</div><strong>You are enough</strong><span class="help">Tap to reveal</span></div><div class="face back"><p>You don't have to be perfect to be wonderful. Just keep being you.</p></div></div></div>
+<div class="flip" tabindex="0" role="button" aria-label="Flip card two" aria-pressed="false"><div class="flip-inner"><div class="face front"><div class="emoji">✨</div><strong>Keep shining</strong><span class="help">Tap to reveal</span></div><div class="face back"><p>May you never forget how much light and kindness you bring into the world.</p></div></div></div>
+<div class="flip" tabindex="0" role="button" aria-label="Flip card three" aria-pressed="false"><div class="flip-inner"><div class="face front"><div class="emoji">💗</div><strong>You're cherished</strong><span class="help">Tap to reveal</span></div><div class="face back"><p>On the good days and the difficult ones, you deserve care, patience, and love.</p></div></div></div>
+</div></section>
 
-  <section class="section glass">
-    <h2 class="section-title">My wishes for you</h2>
-    <p class="section-sub">A little happiness for every part of your year</p>
-    <div class="wishes">
-      <div class="wish"><div>🌿</div><b>Peace</b><span>For your heart, your mind, and every new beginning.</span></div>
-      <div class="wish"><div>🌟</div><b>Growth</b><span>For dreams that get bigger and courage that grows stronger.</span></div>
-      <div class="wish"><div>🥂</div><b>Joy</b><span>For spontaneous laughs and moments worth remembering.</span></div>
-    </div>
-  </section>
+<section class="section glass"><h2 class="section-title">My wishes for you</h2><p class="section-sub">A little happiness for every part of your year</p><div class="wishes">
+<div class="wish"><div>🌿</div><b>Peace</b><span>For your heart, your mind, and every new beginning.</span></div>
+<div class="wish"><div>🌟</div><b>Growth</b><span>For dreams that get bigger and courage that grows stronger.</span></div>
+<div class="wish"><div>🥂</div><b>Joy</b><span>For spontaneous laughs and moments worth remembering.</span></div>
+</div></section>
 
-  <section class="section glass" id="keepsake">
-    <h2 class="section-title">A little keepsake</h2>
-    <p class="section-sub">A reminder that you are someone special</p>
-    <div class="ticket">
-      <div class="eyebrow">One year · countless possibilities</div>
-      <h3>Our New Year Wish</h3>
-      <div class="names">
-        <span id="ticketTo">Someone Special</span><br>
-        <small style="font:16px var(--serif);color:var(--mauve)">with love from</small><br>
-        <span id="ticketFrom">Someone who cares</span>
-      </div>
-      <p>VALID FOR: more smiles, warm hugs, silly jokes &amp; beautiful memories.</p>
-      <div class="script" style="font-size:30px">Here's to us ✨</div>
-    </div>
-    <div class="actions">
-      <button class="primary" id="printBtn" type="button">Print keepsake</button>
-      <button class="secondary" id="surpriseBtn" type="button">Send a little sparkle ✨</button>
-    </div>
-  </section>
+<section class="section glass" id="herAnswer"><h2 class="section-title">One little question 💗</h2><p class="section-sub">Your answer would mean a lot to me</p>
+<div class="actions"><button class="primary" id="yesBtn" type="button">YES 💖</button><button class="secondary" id="noBtn" type="button">NO</button></div>
+<p id="answerMessage" aria-live="polite"></p></section>
 
-  <footer>Made with a little extra love ♥</footer>
+<section class="section glass" id="keepsake"><h2 class="section-title">A little keepsake</h2><p class="section-sub">A reminder that you are someone special</p><div class="ticket"><div class="eyebrow">One year · countless possibilities</div><h3>Our New Year Wish</h3><div class="names"><span id="ticketTo">Someone Special</span><br><small style="font:16px var(--serif);color:var(--mauve)">with love from</small><br><span id="ticketFrom">Someone who cares</span></div><p>VALID FOR: more smiles, warm hugs, silly jokes &amp; beautiful memories.</p><div class="script" style="font-size:30px">Here's to us ✨</div></div><div class="actions"><button class="primary" id="printBtn" type="button">Print keepsake</button><button class="secondary" id="surpriseBtn" type="button">Send a little sparkle ✨</button></div></section>
+<footer>Made with a little extra love ♥</footer>
 </main>
-
-<div id="drawer-backdrop"></div>
-<aside id="drawer" aria-label="Customize your note" aria-hidden="true">
-  <div class="drawer-head">
-    <h3>Make it yours</h3>
-    <button class="close" id="closeDrawer" type="button" aria-label="Close">×</button>
-  </div>
-  <label for="recipient">Their name</label>
-  <input id="recipient" maxlength="45" placeholder="e.g. My favourite person">
-  <label for="sender">Your name</label>
-  <input id="sender" maxlength="45" placeholder="e.g. Alex">
-  <label for="message">Your personal message</label>
-  <textarea id="message" maxlength="1000" placeholder="Write a little note from your heart..."></textarea>
-  <p class="help">Your details stay in this browser. You can edit them any time using Customize.</p>
-  <button class="primary" id="saveBtn" type="button" style="width:100%;margin-top:18px">Save my changes</button>
-  <label for="audioFile">Background music</label>
-  <input id="audioFile" type="file" accept="audio/*">
-  <p class="help">Automatically plays <strong>song.mp3</strong> from the same folder (or starts on your first tap if the browser blocks autoplay). Pick a file here to use a different song for this session.</p>
-</aside>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
-  'use strict';
+'use strict';
 
-  // Put your song in the same folder named "song.mp3",
-  // or change this to another filename, URL, or base64 data:audio/mpeg;base64,... string.
-  const DEFAULT_SONG_URL = 'Yeh fitoor mera ringtone _ringtone _youtubeshorts(MP3_160K).mp3';
-  const AMBIENT_PETALS = 42;
+// 1) Put your music file beside index.html and use its exact filename here.
+const DEFAULT_SONG_URL = 'Yeh fitoor mera ringtone _ringtone _youtubeshorts(MP3_160K).mp3';
 
-  const $ = id => document.getElementById(id);
-  const prefersReduced = Boolean(
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+// 2) Paste your deployed Google Apps Script Web App URL (ending in /exec) here.
+const NOTIFICATION_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVkudUAjBTfn8ycBojMS4diHhOc0ZfYm8DjqhMWhsqV5pMslbB81yxCdmPJP5-b9LP/exec';
 
-  let petalsPaused = prefersReduced;
-  let toastTimer = 0;
-  let raf = 0;
-  let petalList = [];
-  let audioUrl = null;
-  let audioFailed = false;
-  let userPaused = false;
-  let unlockBound = false;
-  let playPromise = null;
-  let lastFocus = null;
+const $ = id => document.getElementById(id);
+const prefersReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+let petalsPaused = prefersReduced, toastTimer = 0, raf = 0, petalList = [], audioUrl = null, audioFailed = false, userPaused = false;
+const AMBIENT_PETALS = 42;
+const audio = $('audio'), musicBtn = $('musicBtn'), tapHint = $('tapHint');
 
-  const defaults = {
-    recipient: 'Someone Special',
-    sender: 'Someone who cares',
-    message: 'You make ordinary moments feel special. Thank you for every smile, every laugh, and every memory that made this year brighter. I hope the year ahead brings you peace when life gets busy, courage when things feel uncertain, and countless reasons to smile. Whatever this new year brings, I hope we get to make some lovely memories along the way.'
-  };
-
-  function loadConfig() {
-    try {
-      const raw = localStorage.getItem('littleNoteConfig');
-      if (!raw) return { ...defaults };
-      const saved = JSON.parse(raw);
-      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
-        return { ...defaults };
-      }
-      return {
-        recipient: typeof saved.recipient === 'string' ? saved.recipient : defaults.recipient,
-        sender: typeof saved.sender === 'string' ? saved.sender : defaults.sender,
-        message: typeof saved.message === 'string' ? saved.message : defaults.message
-      };
-    } catch {
-      return { ...defaults };
-    }
-  }
-
-  let data = loadConfig();
-
-  function toast(msg) {
-    const el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-  }
-
-  function render() {
-    const rawWho = data.recipient.trim();
-    const rawFrom = data.sender.trim();
-    const cleanFrom = rawFrom.replace(/^with\s+love,?\s*/i, '').trim();
-    const who = rawWho || defaults.recipient;
-    const from = cleanFrom || rawFrom || defaults.sender;
-
-    $('ticketTo').textContent = who;
-    $('ticketFrom').textContent = from;
-    $('letterBody').textContent = data.message.trim() || defaults.message;
-    $('letterSign').textContent =
-      !rawFrom || rawFrom === defaults.sender
-        ? 'With love, always'
-        : 'With love, ' + (cleanFrom || 'always');
-    document.title = 'A Little Note for ' + who;
-  }
-
-  // Background audio with autoplay + first-gesture unlock
-  const audio = $('audio');
-  const musicBtn = $('musicBtn');
-  const tapHint = $('tapHint');
-
-  function syncMusicBtn(playing) {
-    musicBtn.textContent = playing ? '♫ ♪' : '♫';
-    const label = audioFailed
-      ? 'Choose background music'
-      : playing ? 'Pause music' : 'Play music';
-    musicBtn.title = label;
-    musicBtn.setAttribute('aria-label', label);
-    musicBtn.setAttribute('aria-pressed', String(Boolean(playing)));
-  }
-
-  function unlockPlay(e) {
-    if (e && e.target && e.target.closest && e.target.closest('#musicBtn, #audioFile')) return;
-    if (userPaused || audioFailed || !audio.paused) return;
-    attemptPlay(true);
-  }
-
-  function bindUnlockListeners() {
-    if (unlockBound) return;
-    unlockBound = true;
-    document.addEventListener('click', unlockPlay, true);
-    document.addEventListener('touchend', unlockPlay, true);
-    document.addEventListener('keydown', unlockPlay, true);
-  }
-
-  function unbindUnlockListeners() {
-    if (!unlockBound) return;
-    unlockBound = false;
-    document.removeEventListener('click', unlockPlay, true);
-    document.removeEventListener('touchend', unlockPlay, true);
-    document.removeEventListener('keydown', unlockPlay, true);
-  }
-
-  function attemptPlay(silent) {
-    if (audioFailed || !audio.getAttribute('src')) return Promise.resolve(false);
-    if (!audio.paused) return Promise.resolve(true);
-    if (playPromise) return playPromise;
-
-    const p = audio.play();
-    if (!p || typeof p.then !== 'function') {
-      syncMusicBtn(!audio.paused);
-      return Promise.resolve(!audio.paused);
-    }
-
-    playPromise = p.then(() => {
-      playPromise = null;
-      unbindUnlockListeners();
-      return true;
-    }).catch(err => {
-      playPromise = null;
-      if (err && err.name === 'NotAllowedError') {
-        if (!userPaused && !audioFailed) {
-          tapHint.textContent = 'TAP THE ENVELOPE TO OPEN · MUSIC STARTS ON TAP';
-          bindUnlockListeners();
-        }
-      } else if (err && err.name === 'AbortError') {
-        // Interrupted by a pause or source change; no error needed.
-      } else if (audio.error || (err && err.name === 'NotSupportedError')) {
-        audioFailed = true;
-        tapHint.textContent = 'TAP THE ENVELOPE TO OPEN';
-        unbindUnlockListeners();
-        syncMusicBtn(false);
-        if (!silent) toast('Could not play that audio file');
-      } else if (!silent) {
-        toast('Tap ♫ to start the music');
-      }
-      return false;
-    });
-
-    return playPromise;
-  }
-
-  audio.addEventListener('play', () => {
-    tapHint.textContent = 'TAP THE ENVELOPE TO OPEN';
-    syncMusicBtn(true);
-    unbindUnlockListeners();
-  });
-
-  audio.addEventListener('pause', () => {
+function toast(msg) {
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+function syncMusicBtn(playing) {
+  musicBtn.textContent = playing ? '♫ ♪' : '♫';
+  const label = playing ? 'Pause music' : 'Play music';
+  musicBtn.title = label; musicBtn.setAttribute('aria-label', label);
+  musicBtn.setAttribute('aria-pressed', String(Boolean(playing)));
+}
+function attemptPlay(showMessage = false) {
+  if (audioFailed || !audio.getAttribute('src')) return;
+  audio.play().then(() => syncMusicBtn(true)).catch(() => {
     syncMusicBtn(false);
+    if (showMessage) toast('Tap ♫ to play the music');
   });
+}
+audio.src = DEFAULT_SONG_URL;
+audio.addEventListener('play', () => syncMusicBtn(true));
+audio.addEventListener('pause', () => syncMusicBtn(false));
+audio.addEventListener('error', () => { audioFailed = true; syncMusicBtn(false); });
+musicBtn.addEventListener('click', () => {
+  if (!audio.paused) { userPaused = true; audio.pause(); }
+  else { userPaused = false; attemptPlay(true); }
+});
 
-  audio.addEventListener('loadeddata', () => {
-    audioFailed = false;
-    syncMusicBtn(!audio.paused);
-  });
+// Start audio on the first intentional interaction (autoplay may be blocked by browsers).
+document.addEventListener('click', e => {
+  if (!userPaused && e.target.closest('#musicBtn') === null && audio.paused && !audioFailed) attemptPlay(false);
+}, { once: true, capture: true });
 
-  audio.addEventListener('error', () => {
-    audioFailed = true;
-    tapHint.textContent = 'TAP THE ENVELOPE TO OPEN';
-    unbindUnlockListeners();
-    syncMusicBtn(false);
-  });
+function openLetter() {
+  const env = $('envelope'); if (env.classList.contains('opened')) return;
+  env.classList.add('opened');
+  if (!userPaused && audio.paused && !audioFailed) attemptPlay(false);
+  setTimeout(() => {
+    $('gate').style.display = 'none'; $('main').style.display = 'block'; $('topbar').hidden = false;
+    window.scrollTo(0, 0); $('main').focus({preventScroll:true}); startPetals();
+  }, prefersReduced ? 120 : 1050);
+}
+$('envelope').addEventListener('click', openLetter);
+$('envelope').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); } });
 
-  audio.src = DEFAULT_SONG_URL;
-  syncMusicBtn(false);
-  attemptPlay(true);
-
-  musicBtn.onclick = async () => {
-    if (audioFailed || !audio.getAttribute('src')) {
-      toast('Add song.mp3 beside this file or choose a song');
-      $('audioFile').click();
-      return;
-    }
-    if (!audio.paused) {
-      userPaused = true;
-      audio.pause();
-      return;
-    }
-    userPaused = false;
-    const ok = await attemptPlay(false);
-    if (!ok && audioFailed) {
-      toast('Add song.mp3 beside this file or choose a song');
-      $('audioFile').click();
-    }
-  };
-
-  $('audioFile').addEventListener('change', e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-    audioUrl = URL.createObjectURL(file);
-    audioFailed = false;
-    userPaused = false;
-    audio.src = audioUrl;
-    audio.load();
-    attemptPlay(false).then(ok => {
-      if (ok) toast('Now playing: ' + file.name);
-      else if (!audioFailed) toast('Music ready — tap ♫ to play');
-    });
-    e.target.value = '';
-  });
-
-  window.addEventListener('beforeunload', () => {
-    if (audioUrl) URL.revokeObjectURL(audioUrl);
-  });
-
-  // Envelope interaction
-  function openLetter() {
-    const env = $('envelope');
-    if (env.classList.contains('opened')) return;
-    env.classList.add('opened');
-    if (!userPaused && !audioFailed && audio.paused) {
-      attemptPlay(true);
-    }
-    setTimeout(() => {
-      $('gate').style.display = 'none';
-      $('main').style.display = 'block';
-      $('topbar').hidden = false;
-      window.scrollTo(0, 0);
-      $('main').focus({ preventScroll: true });
-      startPetals();
-    }, prefersReduced ? 120 : 1050);
+// Send YES / NO choice to the owner's email through Google Apps Script.
+function sendChoiceNotification(choice) {
+  if (NOTIFICATION_ENDPOINT.includes('PASTE_YOUR_')) {
+    toast('Email notification is not configured yet.');
+    console.warn('Add your Google Apps Script Web App URL to NOTIFICATION_ENDPOINT.');
+    return;
   }
+  const payload = {choice, timestamp:new Date().toLocaleString(), website:window.location.href};
+  fetch(NOTIFICATION_ENDPOINT, {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload)
+  }).catch(err => console.error('Notification request failed:', err));
+}
+$('yesBtn').addEventListener('click', () => {
+  $('answerMessage').textContent = 'You just made my day! 💖';
+  sendChoiceNotification('YES'); toast('Thank you for saying YES! 💗');
+});
+$('noBtn').addEventListener('click', () => {
+  $('answerMessage').textContent = 'Thank you for being honest. ❤️';
+  sendChoiceNotification('NO'); toast('❤️');
+});
 
-  $('envelope').addEventListener('click', openLetter);
-  $('envelope').addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openLetter();
-    }
-  });
+$('printBtn').addEventListener('click', () => window.print());
+$('surpriseBtn').addEventListener('click', () => { burst(90); toast('A little sparkle, just for you ✨'); });
+document.querySelectorAll('.flip').forEach(card => {
+  const flip = () => { const on = card.classList.toggle('flipped'); card.setAttribute('aria-pressed', String(on)); };
+  card.addEventListener('click', flip);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+});
 
-  // Customization drawer
-  const drawerEl = $('drawer');
-  drawerEl.inert = true;
-
-  function setDrawer(open) {
-    if (open) lastFocus = document.activeElement;
-    drawerEl.classList.toggle('show', open);
-    $('drawer-backdrop').classList.toggle('show', open);
-    drawerEl.setAttribute('aria-hidden', String(!open));
-    drawerEl.inert = !open;
-    if (open) {
-      $('recipient').value = data.recipient;
-      $('sender').value = data.sender;
-      $('message').value = data.message;
-      $('recipient').focus();
-    } else if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus();
-    }
+// Falling petals animation.
+const canvas = $('petals'), ctx = canvas.getContext('2d');
+let w = 0, h = 0;
+function resize() {
+  if (!ctx) return; const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = window.innerWidth; h = window.innerHeight; canvas.width = w*dpr; canvas.height = h*dpr;
+  canvas.style.width = w+'px'; canvas.style.height = h+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize', resize); resize();
+function makePetal(randomY=true) {
+  return {x:Math.random()*w,y:randomY?Math.random()*h:-20,size:3+Math.random()*6,speed:.45+Math.random()*1.25,drift:(Math.random()-.5)*.7,angle:Math.random()*6.28,spin:(Math.random()-.5)*.035,alpha:.35+Math.random()*.5,isBurst:false};
+}
+function startPetals() {
+  if (!ctx) return;
+  if (!petalList.length) petalList = Array.from({length:AMBIENT_PETALS},()=>makePetal(true));
+  if (!petalsPaused && !raf) raf = requestAnimationFrame(animate);
+}
+function animate() {
+  if (petalsPaused || !ctx) { raf=0; return; }
+  ctx.clearRect(0,0,w,h); const next=[];
+  for (let i=0;i<petalList.length;i++) {
+    const p=petalList[i]; p.y+=p.speed; p.x+=p.drift+Math.sin(p.y/55)*.25; p.angle+=p.spin;
+    if (p.y>h+20) Object.assign(p,makePetal(false));
+    if (p.x< -20) p.x=w+10; if (p.x>w+20) p.x=-10;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle); ctx.globalAlpha=p.alpha; ctx.fillStyle='#d46a84';
+    ctx.beginPath(); ctx.ellipse(0,0,p.size*.65,p.size,0,0,Math.PI*2); ctx.fill(); ctx.restore(); next.push(p);
   }
-
-  $('customBtn').onclick = () => setDrawer(true);
-  $('closeDrawer').onclick = () => setDrawer(false);
-  $('drawer-backdrop').onclick = () => setDrawer(false);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && drawerEl.classList.contains('show')) {
-      setDrawer(false);
-    }
-  });
-
-  $('saveBtn').onclick = () => {
-    data = {
-      recipient: $('recipient').value.trim(),
-      sender: $('sender').value.trim(),
-      message: $('message').value.trim()
-    };
-    try {
-      localStorage.setItem('littleNoteConfig', JSON.stringify(data));
-    } catch {}
-    render();
-    setDrawer(false);
-    toast('Your note has been updated ♥');
-  };
-
-  // Keepsake actions & flip cards
-  $('printBtn').onclick = () => window.print();
-  $('surpriseBtn').onclick = () => {
-    burst(90);
-    toast('A little sparkle, just for you ✨');
-  };
-
-  document.querySelectorAll('.flip').forEach(card => {
-    const flip = () => {
-      const isFlipped = card.classList.toggle('flipped');
-      card.setAttribute('aria-pressed', String(isFlipped));
-    };
-    card.addEventListener('click', flip);
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        flip();
-      }
-    });
-  });
-
-  // Falling petals canvas
-  const canvas = $('petals');
-  const ctx = canvas.getContext('2d');
-  let w = 0;
-  let h = 0;
-
-  function syncPauseBtn() {
-    const btn = $('pauseBtn');
-    btn.textContent = petalsPaused ? '▶' : 'Ⅱ';
-    const label = petalsPaused ? 'Play petals' : 'Pause petals';
-    btn.title = label;
-    btn.setAttribute('aria-label', label);
-    btn.setAttribute('aria-pressed', String(petalsPaused));
-  }
-
-  function resize() {
-    if (!ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    canvas.style.width = w + 'px';
-    canvas.style.height = h + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-
-  function makePetal(randomY = true) {
-    return {
-      x: Math.random() * w,
-      y: randomY ? Math.random() * h : -20,
-      size: 3 + Math.random() * 6,
-      speed: 0.45 + Math.random() * 1.25,
-      drift: (Math.random() - 0.5) * 0.7,
-      angle: Math.random() * 6.28,
-      spin: (Math.random() - 0.5) * 0.035,
-      alpha: 0.35 + Math.random() * 0.5,
-      isBurst: false
-    };
-  }
-
-  function startPetals() {
-    if (!ctx) return;
-    if (!petalList.length) {
-      petalList = Array.from({ length: AMBIENT_PETALS }, () => makePetal(true));
-    }
-    if (!petalsPaused && !raf) {
-      raf = requestAnimationFrame(animate);
-    }
-  }
-
-  function animate() {
-    if (petalsPaused || !ctx) {
-      raf = 0;
-      return;
-    }
-    ctx.clearRect(0, 0, w, h);
-    const next = [];
-    for (let i = 0; i < petalList.length; i++) {
-      const p = petalList[i];
-      p.y += p.speed;
-      p.x += p.drift + Math.sin(p.y / 55) * 0.25;
-      p.angle += p.spin;
-      if (p.y > h + 20) {
-        const remaining = petalList.length - i;
-        if (p.isBurst && next.length + remaining > AMBIENT_PETALS) continue;
-        Object.assign(p, makePetal(false));
-      }
-      if (p.x < -20) p.x = w + 10;
-      if (p.x > w + 20) p.x = -10;
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.angle);
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = '#d46a84';
-      ctx.beginPath();
-      ctx.ellipse(0, 0, p.size * 0.65, p.size, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      next.push(p);
-    }
-    petalList = next;
-    raf = requestAnimationFrame(animate);
-  }
-
-  function burst(count) {
-    if (!ctx) return;
-    if (!petalList.length) {
-      petalList = Array.from({ length: AMBIENT_PETALS }, () => makePetal(true));
-    }
-    if (petalsPaused) {
-      petalsPaused = false;
-      syncPauseBtn();
-    }
-    for (let i = 0; i < count; i++) {
-      const p = makePetal(false);
-      p.y = -Math.random() * h * 0.7;
-      p.speed = 1.5 + Math.random() * 2.3;
-      p.drift = (Math.random() - 0.5) * 2;
-      p.isBurst = true;
-      petalList.push(p);
-    }
-    if (petalList.length > 150) petalList = petalList.slice(-150);
-    if (!raf) raf = requestAnimationFrame(animate);
-  }
-
-  $('petalBtn').onclick = () => {
-    burst(65);
-    toast('A shower of petals for you 🌸');
-  };
-
-  $('pauseBtn').onclick = () => {
-    petalsPaused = !petalsPaused;
-    syncPauseBtn();
-    if (!petalsPaused && !raf) startPetals();
-  };
-
-  syncPauseBtn();
-  render();
+  petalList=next; raf=requestAnimationFrame(animate);
+}
+function burst(count) {
+  if (!ctx) return; if (!petalList.length) petalList=Array.from({length:AMBIENT_PETALS},()=>makePetal(true));
+  if (petalsPaused) {petalsPaused=false;syncPauseBtn();}
+  for(let i=0;i<count;i++){const p=makePetal(false);p.y=-Math.random()*h*.7;p.speed=1.5+Math.random()*2.3;p.drift=(Math.random()-.5)*2;p.isBurst=true;petalList.push(p);}
+  if(petalList.length>150)petalList=petalList.slice(-150);if(!raf)raf=requestAnimationFrame(animate);
+}
+function syncPauseBtn() {
+  const btn=$('pauseBtn'); btn.textContent=petalsPaused?'▶':'Ⅱ';
+  const label=petalsPaused?'Play petals':'Pause petals';btn.title=label;btn.setAttribute('aria-label',label);btn.setAttribute('aria-pressed',String(petalsPaused));
+}
+$('petalBtn').addEventListener('click',()=>{burst(65);toast('A shower of petals for you 🌸');});
+$('pauseBtn').addEventListener('click',()=>{petalsPaused=!petalsPaused;syncPauseBtn();if(!petalsPaused&&!raf)startPetals();});
+syncPauseBtn();
+window.addEventListener('beforeunload',()=>{if(audioUrl)URL.revokeObjectURL(audioUrl);});
 })();
 </script>
 </body>
