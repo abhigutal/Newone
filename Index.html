@@ -903,6 +903,9 @@
   </style>
 </head>
 <body class="theme-rose">
+  <!-- Background music: keep proposal-music.mp3 in the same folder as index.html -->
+  <audio id="proposalMusic" src="Yeh fitoor mera ringtone _ringtone _youtubeshorts(MP3_160K).mp3" preload="auto" loop playsinline></audio>
+
 
   <!-- Custom Cursor -->
   <div class="cursor-ring" id="cursor"></div>
@@ -1126,10 +1129,8 @@
       let currentScene = 0;
       let dodgeCount = 0;
       let toastTimer = null;
-      let audioCtx = null;
       let musicPlaying = false;
-      let musicTimer = null;
-      let noteStep = 0;
+      const proposalMusic = document.getElementById('proposalMusic');
 
       const scenes = Array.from(document.querySelectorAll('.scene'));
       const dots = Array.from(document.querySelectorAll('.dot'));
@@ -1205,86 +1206,66 @@
       let config = loadConfig();
       applyConfig(config);
 
-      // Web Audio Romantic Chime Engine
-      function ensureAudio() {
-        if (!audioCtx) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return null;
-          audioCtx = new Ctx();
+      // Uploaded background music with autoplay fallback for browser restrictions.
+      const soundBtn = document.getElementById('soundBtn');
+      const iconOff = document.getElementById('soundIconOff');
+      const iconOn = document.getElementById('soundIconOn');
+
+      function updateMusicButton(isPlaying) {
+        musicPlaying = isPlaying;
+        soundBtn.classList.toggle('playing', isPlaying);
+        iconOff.style.display = isPlaying ? 'none' : 'block';
+        iconOn.style.display = isPlaying ? 'block' : 'none';
+        soundBtn.setAttribute('aria-label', isPlaying ? 'Pause romantic music' : 'Play romantic music');
+        soundBtn.title = isPlaying ? 'Pause romantic music' : 'Play romantic music';
+      }
+
+      function startProposalMusic() {
+        proposalMusic.volume = 0.65;
+        const playAttempt = proposalMusic.play();
+        if (playAttempt && typeof playAttempt.then === 'function') {
+          playAttempt.then(function () {
+            updateMusicButton(true);
+          }).catch(function () {
+            // Autoplay with sound was blocked. Start on the visitor's first interaction.
+            updateMusicButton(false);
+          });
+        } else {
+          updateMusicButton(true);
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(function () {});
-        }
-        return audioCtx;
       }
-
-      function playTone(freq, duration, volume, type) {
-        const ctx = ensureAudio();
-        if (!ctx || !musicPlaying) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type || 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(volume || 0.045, ctx.currentTime + 0.06);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration + 0.05);
-      }
-
-      function playChime() {
-        if (!musicPlaying) return;
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach(function (f, i) {
-          setTimeout(function () { playTone(f, 0.9, 0.038, 'triangle'); }, i * 95);
-        });
-      }
-
-      // Dreamy romantic arpeggio sequence (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
-      const melody = [
-        261.63, 329.63, 392.00, 493.88,
-        349.23, 440.00, 523.25, 659.25,
-        329.63, 392.00, 493.88, 587.33,
-        293.66, 349.23, 440.00, 523.25
-      ];
 
       function toggleMusic() {
-        const soundBtn = document.getElementById('soundBtn');
-        const iconOff = document.getElementById('soundIconOff');
-        const iconOn = document.getElementById('soundIconOn');
-
-        musicPlaying = !musicPlaying;
-        if (musicPlaying) {
-          ensureAudio();
-          soundBtn.classList.add('playing');
-          iconOff.style.display = 'none';
-          iconOn.style.display = 'block';
-          if (musicTimer) clearInterval(musicTimer);
-          playTone(melody[noteStep % melody.length], 1.8, 0.04, 'sine');
-          noteStep++;
-          musicTimer = setInterval(function () {
-            if (!musicPlaying) return;
-            const freq = melody[noteStep % melody.length];
-            playTone(freq, 1.9, 0.035, 'sine');
-            if (noteStep % 4 === 0) {
-              playTone(freq * 2, 1.4, 0.015, 'triangle');
-            }
-            noteStep++;
-          }, 680);
+        if (proposalMusic.paused) {
+          startProposalMusic();
         } else {
-          soundBtn.classList.remove('playing');
-          iconOff.style.display = 'block';
-          iconOn.style.display = 'none';
-          if (musicTimer) {
-            clearInterval(musicTimer);
-            musicTimer = null;
-          }
+          proposalMusic.pause();
+          updateMusicButton(false);
         }
       }
 
-      document.getElementById('soundBtn').addEventListener('click', toggleMusic);
+      soundBtn.addEventListener('click', toggleMusic);
+      proposalMusic.addEventListener('play', function () { updateMusicButton(true); });
+      proposalMusic.addEventListener('pause', function () { updateMusicButton(false); });
+      proposalMusic.addEventListener('ended', function () {
+        // The audio is looped; this is a fallback for browsers that ignore loop.
+        proposalMusic.currentTime = 0;
+        startProposalMusic();
+      });
+
+      // Try immediately when the page opens.
+      startProposalMusic();
+
+      // If the browser blocks autoplay, retry on the first real visitor interaction.
+      function unlockProposalMusic() {
+        if (proposalMusic.paused) startProposalMusic();
+        document.removeEventListener('pointerdown', unlockProposalMusic);
+        document.removeEventListener('keydown', unlockProposalMusic);
+        document.removeEventListener('touchstart', unlockProposalMusic);
+      }
+      document.addEventListener('pointerdown', unlockProposalMusic, { once: true });
+      document.addEventListener('keydown', unlockProposalMusic, { once: true });
+      document.addEventListener('touchstart', unlockProposalMusic, { once: true, passive: true });
 
       // Ambient Rose Petals & Sparkles
       function spawnPetals() {
